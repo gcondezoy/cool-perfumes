@@ -1119,15 +1119,15 @@ ol, ul { list-style: none; }
 .ent-flechas button:hover:not(:disabled) { border-color: var(--ink); }
 .ent-flechas button:disabled { opacity: 0.3; cursor: default; }
 
-/* La pista: scroll horizontal nativo con imán en cada foto. El dedo en
-   el celular y el teclado funcionan sin JavaScript; las flechas solo
-   empujan este mismo scroll. */
+/* La pista: scroll horizontal nativo. El dedo en el celular, la rueda
+   y el teclado funcionan sin JavaScript; tanto las flechas como el
+   avance automático solo empujan este mismo scroll.
+   NO lleva scroll-snap a propósito: el imán frenaría en seco el avance
+   automático, que se mueve de a fracciones de píxel por fotograma. */
 .ent-pista {
   display: flex;
   gap: 18px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px));
   padding: 4px max(24px, calc((100vw - 1240px) / 2 + 24px)) 10px;
   scrollbar-width: none;             /* Firefox */
   -webkit-overflow-scrolling: touch;
@@ -1137,7 +1137,6 @@ ol, ul { list-style: none; }
 
 .ent-foto {
   flex: 0 0 300px;
-  scroll-snap-align: start;
   margin: 0;
 }
 .ent-foto img {
@@ -1157,17 +1156,13 @@ ol, ul { list-style: none; }
 }
 
 @media (max-width: 1080px) {
-  .ent-pista {
-    scroll-padding-left: 24px;
-    padding-inline: 24px;
-  }
+  .ent-pista { padding-inline: 24px; }
   .ent-foto { flex-basis: 38vw; }
 }
 @media (max-width: 620px) {
   .entregas { padding: 64px 0 72px; }
   .ent-pista {
     gap: 12px;
-    scroll-padding-left: 18px;
     padding-inline: 18px;
   }
   .ent-foto { flex-basis: 70vw; }
