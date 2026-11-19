@@ -77,16 +77,32 @@ export default function SeccionEntregas() {
   // 10 fotos daba 31px de más) y el bucle saltaría un poco en cada
   // vuelta. Se mide de la primera foto a su copia, que es exacto.
   useEffect(() => {
-    const medirPeriodo = () => {
+    const medir = () => {
       const el = pista.current
-      if (!el || !enBucle) return
-      const hijos = el.children
-      const copia = hijos[entregas.length]
-      periodo.current = copia ? copia.offsetLeft - hijos[0].offsetLeft : 0
+      if (!el) return
+
+      if (enBucle) {
+        const hijos = el.children
+        const copia = hijos[entregas.length]
+        periodo.current = copia ? copia.offsetLeft - hijos[0].offsetLeft : 0
+      }
+
+      // Altura a la que van las flechas: el centro de la FOTO, no el de
+      // la tira. Si se calculara con un 50% a secas, los pies de foto
+      // (que solo tienen algunas) correrían las flechas hacia abajo.
+      const marco = el.querySelector('.ent-marco')
+      const zona = el.parentElement
+      if (marco && zona) {
+        const centro =
+          marco.getBoundingClientRect().top -
+          zona.getBoundingClientRect().top +
+          marco.getBoundingClientRect().height / 2
+        zona.style.setProperty('--ent-centro', `${Math.round(centro)}px`)
+      }
     }
-    medirPeriodo()
-    window.addEventListener('resize', medirPeriodo)
-    return () => window.removeEventListener('resize', medirPeriodo)
+    medir()
+    window.addEventListener('resize', medir)
+    return () => window.removeEventListener('resize', medir)
   }, [enBucle, entregas.length])
 
   // --- Movimiento automático ---
@@ -161,60 +177,65 @@ export default function SeccionEntregas() {
     <section className="entregas" id="entregas" ref={ref}>
       <div className="container">
         <div className={`ent-head reveal reveal-up ${visible ? 'is-visible' : ''}`}>
-          <div>
-            <h2 className="section-title">Entregas</h2>
-            <p className="section-sub ent-intro">
-              Pedidos que ya llegaron a sus dueños, en Lima y en todo el Perú.
-            </p>
-          </div>
-
-          <div className="ent-flechas">
-            <button onClick={() => mover(-1)} aria-label="Ver entregas anteriores">
-              <CaretLeft size={18} weight="bold" />
-            </button>
-            <button onClick={() => mover(1)} aria-label="Ver más entregas">
-              <CaretRight size={18} weight="bold" />
-            </button>
-          </div>
+          <h2 className="section-title">Entregas</h2>
+          <p className="section-sub ent-intro">
+            Pedidos que ya llegaron a sus dueños, en Lima y en todo el Perú.
+          </p>
         </div>
       </div>
 
-      {/* La pista se sale del contenedor a propósito: así la primera foto
-          se alinea con el texto y las demás siguen hasta el borde. */}
+      {/* Las flechas van SOBRE las fotos, no en el encabezado: ahí se ven
+          como lo que son y también sirven en el celular. Pasar el mouse
+          por cualquier punto de esta zona detiene el avance. */}
       <div
-        className="ent-pista"
-        ref={pista}
-        tabIndex={0}
-        role="group"
-        aria-label="Fotos de entregas"
+        className="ent-zona"
         onMouseEnter={() => { encima.current = true }}
         onMouseLeave={() => { encima.current = false }}
-        onFocus={() => { encima.current = true }}
-        onBlur={() => { encima.current = false }}
-        onPointerDown={pausarUnRato}
-        onTouchStart={pausarUnRato}
-        onWheel={pausarUnRato}
       >
-        {copias.map((esCopia) =>
-          entregas.map((e) => (
-            <figure
-              className="ent-foto"
-              key={`${e.id}-${esCopia ? 'b' : 'a'}`}
-              aria-hidden={esCopia || undefined}
-            >
-              <img
-                src={imagenOptimizada(e.imagen, 600)}
-                srcSet={imagenSrcSet(e.imagen, [320, 450, 600, 800])}
-                sizes="(max-width: 620px) 70vw, (max-width: 1080px) 38vw, 300px"
-                alt={esCopia ? '' : e.texto || 'Pedido entregado de Cool Perfumes'}
-                loading="lazy"
-                decoding="async"
-                draggable="false"
-              />
-              {e.texto && <figcaption>{e.texto}</figcaption>}
-            </figure>
-          )),
-        )}
+        {/* La pista se sale del contenedor a propósito: así la primera foto
+            se alinea con el texto y las demás siguen hasta el borde. */}
+        <div
+          className="ent-pista"
+          ref={pista}
+          tabIndex={0}
+          role="group"
+          aria-label="Fotos de entregas"
+          onFocus={() => { encima.current = true }}
+          onBlur={() => { encima.current = false }}
+          onPointerDown={pausarUnRato}
+          onTouchStart={pausarUnRato}
+          onWheel={pausarUnRato}
+        >
+          {copias.map((esCopia) =>
+            entregas.map((e) => (
+              <figure
+                className="ent-foto"
+                key={`${e.id}-${esCopia ? 'b' : 'a'}`}
+                aria-hidden={esCopia || undefined}
+              >
+                <span className="ent-marco">
+                  <img
+                    src={imagenOptimizada(e.imagen, 600)}
+                    srcSet={imagenSrcSet(e.imagen, [320, 450, 600, 800])}
+                    sizes="(max-width: 620px) 70vw, (max-width: 1080px) 38vw, 300px"
+                    alt={esCopia ? '' : e.texto || 'Pedido entregado de Cool Perfumes'}
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
+                </span>
+                {e.texto && <figcaption>{e.texto}</figcaption>}
+              </figure>
+            )),
+          )}
+        </div>
+
+        <button className="ent-flecha ent-flecha-izq" onClick={() => mover(-1)} aria-label="Ver entregas anteriores">
+          <CaretLeft size={20} weight="bold" />
+        </button>
+        <button className="ent-flecha ent-flecha-der" onClick={() => mover(1)} aria-label="Ver más entregas">
+          <CaretRight size={20} weight="bold" />
+        </button>
       </div>
     </section>
   )

@@ -1094,30 +1094,47 @@ ol, ul { list-style: none; }
   border-top: 1px solid var(--line);
   overflow: hidden; /* la pista se sale del contenedor: nada de scroll lateral */
 }
-.ent-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
+.ent-head { margin-bottom: 30px; }
 .ent-intro { max-width: 48ch; }
 
-.ent-flechas { display: flex; gap: 8px; }
-.ent-flechas button {
-  width: 42px;
-  height: 42px;
+/* Zona del carrusel: las flechas se posicionan contra ella */
+.ent-zona { position: relative; }
+
+/* Flechas sobre las fotos, centradas en su altura. Van traslúcidas y con
+   desenfoque detrás para que no tapen la foto pero se lean sobre
+   cualquier imagen, clara u oscura. */
+.ent-flecha {
+  position: absolute;
+  /* --ent-centro lo mide el componente: es el centro de la foto. El 50%
+     es solo el respaldo para el primer pintado. */
+  top: var(--ent-centro, 50%);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line);
   border-radius: var(--r-pill);
+  border: 1px solid var(--line-soft);
+  background: rgba(250, 249, 247, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--ink);
-  background: var(--paper);
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease);
+  box-shadow: 0 6px 20px -8px rgba(23, 21, 15, 0.35);
+  transition: background 0.22s var(--ease), border-color 0.22s var(--ease),
+              transform 0.22s var(--ease);
 }
-.ent-flechas button:hover:not(:disabled) { border-color: var(--ink); }
-.ent-flechas button:disabled { opacity: 0.3; cursor: default; }
+.ent-flecha-izq { left: 16px; }
+.ent-flecha-der { right: 16px; }
+.ent-flecha:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.ent-flecha-izq:hover { transform: translateY(-50%) translateX(-2px); }
+.ent-flecha-der:hover { transform: translateY(-50%) translateX(2px); }
+.ent-flecha:active { transform: translateY(-50%) scale(0.94); }
+.ent-flecha:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* La pista: scroll horizontal nativo. El dedo en el celular, la rueda
    y el teclado funcionan sin JavaScript; tanto las flechas como el
@@ -1131,6 +1148,12 @@ ol, ul { list-style: none; }
   padding: 4px max(24px, calc((100vw - 1240px) / 2 + 24px)) 10px;
   scrollbar-width: none;             /* Firefox */
   -webkit-overflow-scrolling: touch;
+  /* Las fotos se desvanecen en los bordes en vez de cortarse en seco:
+     deja ver que la tira sigue más allá de la pantalla. */
+  mask-image: linear-gradient(to right,
+    transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right,
+    transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%);
 }
 .ent-pista::-webkit-scrollbar { display: none; }  /* Chrome / Safari */
 .ent-pista:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -1139,15 +1162,23 @@ ol, ul { list-style: none; }
   flex: 0 0 300px;
   margin: 0;
 }
+/* El marco recorta la foto: así el acercamiento al pasar el mouse se
+   queda dentro de las esquinas redondeadas. */
+.ent-marco {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--paper-2);
+  border: 1px solid var(--line-soft);
+}
 .ent-foto img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: var(--r-card);
-  background: var(--paper-2);
-  border: 1px solid var(--line-soft);
   display: block;
+  transition: transform 0.7s var(--ease);
 }
+.ent-foto:hover img { transform: scale(1.04); }
 .ent-foto figcaption {
   margin-top: 10px;
   color: var(--faint);
@@ -1164,10 +1195,23 @@ ol, ul { list-style: none; }
   .ent-pista {
     gap: 12px;
     padding-inline: 18px;
+    /* El desvanecido se achica: con 90px se comía media foto */
+    mask-image: linear-gradient(to right,
+      transparent 0, #000 34px, #000 calc(100% - 34px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right,
+      transparent 0, #000 34px, #000 calc(100% - 34px), transparent 100%);
   }
   .ent-foto { flex-basis: 70vw; }
-  /* En celular se desliza con el dedo: las flechas sobran */
-  .ent-flechas { display: none; }
+  /* Las flechas se quedan, más chicas: aunque se deslice con el dedo,
+     son la pista visual de que hay más fotos al costado. */
+  .ent-flecha { width: 38px; height: 38px; }
+  .ent-flecha-izq { left: 8px; }
+  .ent-flecha-der { right: 8px; }
+}
+
+/* En pantallas sin mouse el acercamiento al tocar se queda pegado */
+@media (hover: none) {
+  .ent-foto:hover img { transform: none; }
 }
 
 /* ---------- Footer ---------- */
