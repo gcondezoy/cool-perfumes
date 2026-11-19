@@ -1088,6 +1088,93 @@ ol, ul { list-style: none; }
 }
 .btn-vaciar:hover { color: var(--accent); }
 
+/* ---------- Entregas (carrusel) ---------- */
+.entregas {
+  padding: 84px 0 96px;
+  border-top: 1px solid var(--line);
+  overflow: hidden; /* la pista se sale del contenedor: nada de scroll lateral */
+}
+.ent-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.ent-intro { max-width: 48ch; }
+
+.ent-flechas { display: flex; gap: 8px; }
+.ent-flechas button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  background: var(--paper);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.ent-flechas button:hover:not(:disabled) { border-color: var(--ink); }
+.ent-flechas button:disabled { opacity: 0.3; cursor: default; }
+
+/* La pista: scroll horizontal nativo con imán en cada foto. El dedo en
+   el celular y el teclado funcionan sin JavaScript; las flechas solo
+   empujan este mismo scroll. */
+.ent-pista {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px));
+  padding: 4px max(24px, calc((100vw - 1240px) / 2 + 24px)) 10px;
+  scrollbar-width: none;             /* Firefox */
+  -webkit-overflow-scrolling: touch;
+}
+.ent-pista::-webkit-scrollbar { display: none; }  /* Chrome / Safari */
+.ent-pista:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.ent-foto {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+  margin: 0;
+}
+.ent-foto img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-card);
+  background: var(--paper-2);
+  border: 1px solid var(--line-soft);
+  display: block;
+}
+.ent-foto figcaption {
+  margin-top: 10px;
+  color: var(--faint);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 1080px) {
+  .ent-pista {
+    scroll-padding-left: 24px;
+    padding-inline: 24px;
+  }
+  .ent-foto { flex-basis: 38vw; }
+}
+@media (max-width: 620px) {
+  .entregas { padding: 64px 0 72px; }
+  .ent-pista {
+    gap: 12px;
+    scroll-padding-left: 18px;
+    padding-inline: 18px;
+  }
+  .ent-foto { flex-basis: 70vw; }
+  /* En celular se desliza con el dedo: las flechas sobran */
+  .ent-flechas { display: none; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding-top: 72px; }
 .footer-grid {

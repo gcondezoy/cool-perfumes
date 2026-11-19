@@ -21,3 +21,7 @@ export const supabase = supabaseConfigurado ? createClient(url, anonKey) : null
 
 // Nombre del bucket de Storage donde se suben las fotos de producto.
 export const BUCKET_IMAGENES = 'productos'
+
+// Bucket aparte para las fotos de entregas (carrusel de la tienda), para
+// no mezclarlas con las del catálogo. Se crea con supabase/entregas.sql.
+export const BUCKET_ENTREGAS = 'entregas'

@@ -8,6 +8,7 @@ const CLAVE_CARRITO = 'coolperfumes_carrito_v1'
 import Header from './components/Header.jsx'
 import Catalogo from './components/Catalogo.jsx'
 import SeccionDecants from './components/SeccionDecants.jsx'
+import SeccionEntregas from './components/SeccionEntregas.jsx'
 import ProductoModal from './components/ProductoModal.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
 import Footer from './components/Footer.jsx'
@@ -198,6 +199,7 @@ export default function App() {
           cargando={cargando}
         />
         <SeccionDecants productos={productos} onAgregar={agregar} />
+        <SeccionEntregas />
       </main>
 
       <Footer />

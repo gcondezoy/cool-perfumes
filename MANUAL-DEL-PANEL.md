@@ -190,6 +190,45 @@ y vuelve al catálogo principal.
 
 ---
 
+## Fotos de entregas (el carrusel de la tienda)
+
+Al final de la tienda hay un carrusel con fotos de pedidos ya entregados. Sirve
+como prueba de que cumples: el que entra por primera vez ve entregas reales.
+
+Se administra en el menú **Entregas**.
+
+### Subir fotos
+1. Botón negro **"Subir fotos"**.
+2. Puedes elegir **varias de una vez** (mantén Ctrl al seleccionarlas).
+3. Aparecen en el mismo orden en que las elegiste, al principio del carrusel.
+
+Las fotos se comprimen solas, así que no te preocupes por el peso. Se ven
+mejor las **verticales**, porque el carrusel usa ese formato.
+
+### Ordenar, describir y borrar
+Pasa el mouse sobre una foto y verás los botones arriba a la derecha:
+
+| Botón | Qué hace |
+|---|---|
+| ↑ ↓ | La mueve una posición |
+| ⤒ | La manda al principio del carrusel |
+| 🗑️ | La elimina (te pide confirmación) |
+
+El número de la esquina es la posición exacta en que la ve tu cliente.
+
+Debajo de cada foto puedes hacer clic en **"+ Agregar pie de foto"** y escribir
+algo corto, como *"Entrega en Surco"*. Es opcional; si lo dejas vacío, la foto
+sale sola.
+
+> Mientras no subas ninguna foto, **la sección no aparece** en la tienda.
+
+### Antes de publicar una foto
+Son fotos de personas reales. Asegúrate de que el cliente **te dio permiso**
+para publicarla, y evita las que muestren direcciones, documentos o datos
+personales legibles (por ejemplo, la guía de envío con nombre y DNI).
+
+---
+
 ## Ordenar tu catálogo
 
 Tú decides qué perfume sale primero. En **Productos** hay dos pestañas, una por
