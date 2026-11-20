@@ -177,7 +177,7 @@ export default function SeccionEntregas() {
     <section className="entregas" id="entregas" ref={ref}>
       <div className="container">
         <div className={`ent-head reveal reveal-up ${visible ? 'is-visible' : ''}`}>
-          <h2 className="section-title">Entregas</h2>
+          <h2 className="section-title">Nuestros clientes y envíos</h2>
           <p className="section-sub ent-intro">
             Pedidos que ya llegaron a sus dueños, en Lima y en todo el Perú.
           </p>

@@ -195,7 +195,8 @@ y vuelve al catálogo principal.
 Al final de la tienda hay un carrusel con fotos de pedidos ya entregados. Sirve
 como prueba de que cumples: el que entra por primera vez ve entregas reales.
 
-Se administra en el menú **Entregas**.
+En la tienda esa sección se titula **"Nuestros clientes y envíos"**. Aquí en el
+panel la encuentras en el menú **Entregas**.
 
 ### Subir fotos
 1. Botón negro **"Subir fotos"**.
