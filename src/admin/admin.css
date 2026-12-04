@@ -431,7 +431,7 @@
 }
 .adm-barra-pista {
   height: 10px;
-  background: rgba(23, 21, 15, 0.06);
+  background: rgba(31, 43, 74, 0.06);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -526,9 +526,9 @@
   color: var(--ink-soft);
 }
 .adm-pill-openbox { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.adm-pill-agotado { background: #6f6c64; color: var(--paper); border-color: #6f6c64; }
+.adm-pill-agotado { background: #5a6274; color: var(--paper); border-color: #5a6274; }
 /* Solo decant: mismo terracota que la sección de decants en la tienda */
-.adm-pill-decant { background: rgba(138, 59, 46, 0.1); color: #8a3b2e; border-color: rgba(138, 59, 46, 0.25); }
+.adm-pill-decant { background: rgba(133, 101, 48, 0.12); color: #856530; border-color: rgba(133, 101, 48, 0.28); }
 
 /* Columna de stock en la tabla */
 .adm-stock {
@@ -538,7 +538,7 @@
   padding: 2px 7px;
   border-radius: 6px;
   font-variant-numeric: tabular-nums;
-  background: rgba(23, 21, 15, 0.06);
+  background: rgba(31, 43, 74, 0.06);
 }
 .adm-stock-bajo { background: rgba(161, 98, 7, 0.14); color: #7a4a05; }
 .adm-stock-cero { background: rgba(161, 60, 42, 0.14); color: #a13c2a; }
@@ -610,7 +610,7 @@
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: rgba(23, 21, 15, 0.82);
+  background: rgba(31, 43, 74, 0.82);
   color: #fff;
   font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
@@ -622,7 +622,7 @@
   gap: 3px;
   padding: 3px;
   border-radius: 999px;
-  background: rgba(250, 249, 247, 0.94);
+  background: rgba(253, 251, 247, 0.94);
   backdrop-filter: blur(6px);
 }
 .adm-ent-acciones button {
@@ -785,7 +785,7 @@
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(23, 21, 15, 0.42);
+  background: rgba(31, 43, 74, 0.42);
   backdrop-filter: blur(3px);
   display: grid;
   place-items: center;

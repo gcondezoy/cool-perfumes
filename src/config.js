@@ -8,8 +8,11 @@ export const marca = {
   nombre: 'Cool Perfumes',
   eslogan: 'Fragancias que se recuerdan',
 
-  // Logo en /public (PNG con fondo transparente).
-  logo: '/logo-cool-perfumes.png',
+  // Logo en /public (WebP con fondo transparente).
+  // El archivo original del cliente viene con el crema de fondo incrustado;
+  // aquí se usa la versión recortada, si no se vería un recuadro más claro
+  // sobre la cabecera translúcida.
+  logo: '/logo-cool-perfumes-2026.webp',
 
   // Dominio final de la tienda (sin barra al final). Se usa en los datos
   // estructurados que lee Google. Si cambia el dominio, cámbialo también

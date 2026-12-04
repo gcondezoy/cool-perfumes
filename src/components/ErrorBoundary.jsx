@@ -22,7 +22,7 @@ export default class ErrorBoundary extends Component {
     return (
       <div className="err-pantalla">
         <div className="err-caja">
-          <img src="/logo-cool-perfumes.png" alt="Cool Perfumes" className="err-logo" />
+          <img src="/logo-cool-perfumes-2026.webp" alt="Cool Perfumes" className="err-logo" />
           <h1 className="err-titulo">Algo salió mal</h1>
           <p className="err-texto">
             No pudimos cargar la página. Vuelve a intentarlo; si sigue fallando,
