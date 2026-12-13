@@ -31,8 +31,8 @@
     <meta name="twitter:description" content="Perfumes árabes, diseñador y nicho. Elige el tuyo y haz tu pedido por WhatsApp en un minuto." />
     <meta name="twitter:image" content="https://coolperfumes.pe/og-image-2026.jpg" />
 
-    <!-- El logo de la pantalla de carga se pide primero para que aparezca al instante -->
-    <link rel="preload" as="image" href="/logo-cool-perfumes-2026.webp" />
+    <!-- El isotipo de la pantalla de carga se pide primero para que aparezca al instante -->
+    <link rel="preload" as="image" href="/isotipo-cool-perfumes-2026.webp" />
 
     <!-- Fuentes: Playfair Display (Didone, combina con el logo) + Jost (grotesca UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,7 +62,7 @@
 
       /* --- Entrada: el logo aparece con calma --- */
       #carga img {
-        width: min(280px, 72vw);
+        width: min(150px, 38vw);
         height: auto;
         animation: cargaEntra 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
@@ -73,7 +73,7 @@
 
       /* --- Línea que se dibuja bajo el logo --- */
       #carga .barra {
-        width: min(160px, 42vw);
+        width: min(112px, 29vw);
         height: 1px;
         background: rgba(31, 43, 74, 0.16);
         overflow: hidden;
@@ -141,7 +141,7 @@
   </head>
   <body>
     <div id="carga" role="status" aria-label="Cargando la tienda">
-      <img src="/logo-cool-perfumes-2026.webp" alt="Cool Perfumes" />
+      <img src="/isotipo-cool-perfumes-2026.webp" alt="Cool Perfumes" />
       <div class="barra"><span></span></div>
     </div>
 
