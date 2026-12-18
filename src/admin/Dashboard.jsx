@@ -103,10 +103,9 @@ export default function Dashboard({ productos, pedidos, onVerProductos, onVerPed
     },
     {
       icono: Star,
-      etiqueta: 'Open Box',
-      valor: m.openBox,
-      // La etiqueta ya no se muestra en la tienda: este conteo es control interno.
-      pie: `${m.total - m.openBox} sellados · dato solo para ti`,
+      etiqueta: 'En preventa',
+      valor: m.preventa,
+      pie: `${m.total - m.preventa} en stock`,
     },
   ]
 

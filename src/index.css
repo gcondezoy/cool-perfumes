@@ -391,6 +391,21 @@ ol, ul { list-style: none; }
   border-radius: var(--r-pill);
   color: var(--ink);
 }
+/* Disponibilidad. "En stock" lo llevan casi todos, así que va discreto:
+   35 pastillas oscuras cargarían la grilla. "Preventa" es la excepción y
+   el comprador necesita verla, por eso va en marino sólido.
+   El dorado se reserva para la etiqueta de oferta, que vive en la otra
+   esquina: dos pastillas doradas en la misma foto se confundirían. */
+.badge-preventa {
+  background: var(--ink);
+  color: #fff;
+  letter-spacing: 0.12em;
+}
+.badge-stock {
+  border: 1px solid var(--line-soft);
+  color: var(--ink-soft);
+  letter-spacing: 0.12em;
+}
 .badge-oferta {
   left: auto; right: 12px;
   background: var(--accent);
@@ -885,6 +900,19 @@ ol, ul { list-style: none; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.pm-preventa,
+.pm-stock {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: var(--r-pill);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pm-preventa { background: var(--ink); color: #fff; }
+.pm-stock { background: var(--paper-2); border: 1px solid var(--line); color: var(--ink-soft); }
+
 .pm-pocas {
   display: inline-flex;
   align-items: center;

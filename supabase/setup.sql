@@ -48,6 +48,8 @@ alter table public.productos add column if not exists decant_3ml    numeric;
 alter table public.productos add column if not exists decant_5ml    numeric;
 alter table public.productos add column if not exists decant_10ml   numeric;
 alter table public.productos add column if not exists solo_decant   boolean not null default false;
+-- Disponibilidad: false = En stock, true = Preventa (ver supabase/preventa.sql)
+alter table public.productos add column if not exists preventa      boolean not null default false;
 alter table public.productos add column if not exists stock         integer;
 -- Orden manual de cada sección (ver supabase/orden.sql y decants.sql)
 alter table public.productos add column if not exists orden         integer;

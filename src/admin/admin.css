@@ -525,7 +525,7 @@
   border-radius: 999px;
   color: var(--ink-soft);
 }
-.adm-pill-openbox { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.adm-pill-preventa { background: var(--accent-soft); color: var(--accent); border-color: rgba(133, 101, 48, 0.28); }
 .adm-pill-agotado { background: #5a6274; color: var(--paper); border-color: #5a6274; }
 /* Solo decant: mismo terracota que la sección de decants en la tienda */
 .adm-pill-decant { background: rgba(133, 101, 48, 0.12); color: #856530; border-color: rgba(133, 101, 48, 0.28); }

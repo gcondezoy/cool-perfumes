@@ -32,7 +32,7 @@ export default function ProductoModal({ producto, onCerrar, onAgregar }) {
 
   if (!producto) return null
 
-  const { nombre, marca, ml, imagen, concentracion, genero } = producto
+  const { nombre, marca, ml, imagen, concentracion, genero, preventa } = producto
 
   const agotado = estaAgotado(producto)
   const quedanPocas = stockBajo(producto)
@@ -118,7 +118,13 @@ export default function ProductoModal({ producto, onCerrar, onAgregar }) {
             <h2 className="pm-nombre">{nombre}</h2>
             <div className="pm-sub-fila">
               {subtitulo && <p className="pm-familia">{subtitulo}</p>}
-              {agotado && <span className="pm-agotado">Agotado</span>}
+              {agotado ? (
+                <span className="pm-agotado">Agotado</span>
+              ) : preventa ? (
+                <span className="pm-preventa">Preventa</span>
+              ) : (
+                <span className="pm-stock">En stock</span>
+              )}
               {quedanPocas && (
                 <span className="pm-pocas">
                   {unidades === 1 ? 'Última unidad' : `Últimas ${unidades} unidades`}

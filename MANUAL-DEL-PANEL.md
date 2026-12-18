@@ -70,17 +70,21 @@ La tienda calcula sola el porcentaje y muestra la etiqueta roja de descuento.
 
 ---
 
-## Anotar si un frasco es Open Box
+## Marcar un perfume como Preventa
 
-En el formulario hay un campo **"Estado del frasco"** con dos opciones:
+En el formulario hay un campo **"Disponibilidad"** con dos opciones:
 
-- **Sellado** — el frasco viene cerrado de fábrica
-- **Open Box** — caja abierta / tester
+- **En stock** — lo tienes contigo, entrega inmediata
+- **Preventa** — lo traes sobre pedido
 
-> **Es solo para tu control.** El comprador **no ve** este dato en la tienda:
-> no aparece ninguna etiqueta en la tarjeta ni en la ficha. Te sirve a ti para
-> saber de un vistazo qué frascos son tester, y lo verás también en la lista de
-> Productos y en el Dashboard.
+**Esto sí lo ve el comprador**, como etiqueta sobre la foto y en la ficha.
+Todos los perfumes arrancan en *En stock*; solo marcas los que sean preventa.
+
+En la lista de Productos los de preventa salen con una pastilla dorada, y el
+Dashboard te dice cuántos tienes en cada situación.
+
+> Si un perfume está **Agotado**, no se muestra ninguna de las dos: sería raro
+> leer "En stock" sobre algo que no se puede comprar.
 
 ## Vender un perfume en decant (3 ml, 5 ml y 10 ml)
 
@@ -297,7 +301,7 @@ Es la pantalla de inicio. Te dice cómo está tu tienda:
 - **Productos en catálogo** — cuántos perfumes tienes y de cuántas marcas.
 - **Valor del catálogo** — cuánto suman todos tus precios.
 - **En oferta** — cuántos tienen descuento.
-- **Open Box** — cuántos frascos son tester y cuántos están sellados (dato interno tuyo).
+- **En preventa** — cuántos traes sobre pedido y cuántos tienes en stock.
 
 ### "Qué te falta completar"
 Es la sección más útil. Te avisa si hay perfumes **sin foto**, **sin precio** o **sin datos**. Un catálogo completo se ve más profesional y vende más. Si sale el check verde, está todo en orden.

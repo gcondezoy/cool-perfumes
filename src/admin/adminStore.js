@@ -30,7 +30,8 @@ function desdeDB(fila) {
     precio: Number(fila.precio),
     precioAntes: fila.precio_antes != null ? Number(fila.precio_antes) : undefined,
     destacado: !!fila.destacado,
-    openBox: !!fila.open_box,
+    // Disponibilidad: false = En stock, true = Preventa (sobre pedido).
+    preventa: !!fila.preventa,
     agotado: !!fila.agotado,
     // Stock: null = sin control de stock; 0 = agotado
     stock: fila.stock != null ? Number(fila.stock) : null,
@@ -60,7 +61,10 @@ function haciaDB(p) {
     precio: Number(p.precio) || 0,
     precio_antes: p.precioAntes ? Number(p.precioAntes) : null,
     destacado: !!p.destacado,
-    open_box: !!p.openBox,
+    preventa: !!p.preventa,
+    // La columna open_box ("Open Box / Sellado") quedó sin uso al pasar a
+    // "En stock / Preventa". NO se incluye aquí a propósito: así una
+    // edición no toca un dato que ya nadie mira.
     agotado: !!p.agotado,
     // Vacío = sin control de stock (se guarda como null, no como 0)
     stock: p.stock === '' || p.stock === null || p.stock === undefined ? null : Number(p.stock),
@@ -175,6 +179,9 @@ function mensajeError(prefijo, error) {
   }
   if (m.includes('orden')) {
     return 'Falta agregar el orden del catálogo a la base de datos. Ejecuta supabase/orden.sql en Supabase (SQL Editor).'
+  }
+  if (m.includes('preventa')) {
+    return 'Falta agregar la disponibilidad a la base de datos. Ejecuta supabase/preventa.sql en Supabase (SQL Editor).'
   }
   if (m.includes('open_box') || m.includes('agotado')) {
     return 'Falta crear columnas nuevas en la base de datos. Ejecuta supabase/columnas-extra.sql en Supabase (SQL Editor).'
@@ -330,9 +337,7 @@ export function calcularMetricas(lista) {
   const valor = frascos.reduce((s, p) => s + (Number(p.precio) || 0), 0)
   const promedio = frascos.length ? Math.round(valor / frascos.length) : 0
   const enOferta = frascos.filter((p) => p.precioAntes)
-  // Open Box ya no se muestra en la tienda: el conteo queda como control
-  // interno del panel para saber cuántos frascos son tester.
-  const openBox = lista.filter((p) => p.openBox)
+  const enPreventa = lista.filter((p) => p.preventa)
 
   // Descuento promedio de los productos en oferta
   const descuentoPromedio = enOferta.length
@@ -388,7 +393,7 @@ export function calcularMetricas(lista) {
   const recientes = [...lista].slice(0, 5)
 
   return {
-    total, soloDecant, valor, promedio, enOferta: enOferta.length, openBox: openBox.length,
+    total, soloDecant, valor, promedio, enOferta: enOferta.length, preventa: enPreventa.length,
     descuentoPromedio, porGenero, porMarca, totalMarcas, porRangoPrecio, salud,
     masCaro, masBarato, recientes,
   }

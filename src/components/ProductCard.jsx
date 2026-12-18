@@ -7,7 +7,8 @@ import { useReveal } from '../lib/useReveal.js'
 import { imagenOptimizada, imagenSrcSet } from '../lib/imagenUrl.js'
 
 export default function ProductCard({ producto, onAgregar, onAbrirDetalle, index = 0 }) {
-  const { nombre, marca, notas, ml, precio, precioAntes, concentracion, imagen } = producto
+  const { nombre, marca, notas, ml, precio, precioAntes, concentracion, imagen, preventa } =
+    producto
 
   // "Agotado" cubre tanto el interruptor manual como el stock en cero.
   const agotado = estaAgotado(producto)
@@ -74,6 +75,13 @@ export default function ProductCard({ producto, onAgregar, onAbrirDetalle, index
             <span className="card-agotado-tag">Agotado</span>
           ) : (
             <>
+              {/* Disponibilidad. Si está agotado no se muestra: diría "En
+                  stock" encima de un producto que no se puede comprar. */}
+              {preventa ? (
+                <span className="badge badge-preventa">Preventa</span>
+              ) : (
+                <span className="badge badge-stock">En stock</span>
+              )}
               {descuento && <span className="badge badge-oferta">-{descuento}%</span>}
               {quedanPocas && (
                 <span className="card-pocas">

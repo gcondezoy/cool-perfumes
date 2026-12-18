@@ -78,7 +78,7 @@ const VACIO = {
   // La columna "destacado" ya no se usa en la tienda; se conserva para no
   // perder lo que hubiera cargado en la base de datos.
   destacado: false,
-  openBox: false, // false = Sellado (lo normal en un producto nuevo)
+  preventa: false, // false = En stock (lo normal en un producto nuevo)
   agotado: false,
   imagen: '',
 }
@@ -464,9 +464,7 @@ export default function ProductosAdmin({
                 <td>
                   <span className="adm-td-nombre">{p.nombre}</span>
                   {p.soloDecant && <span className="adm-pill adm-pill-decant">Solo decant</span>}
-                  {pestana === 'coleccion' && p.openBox && (
-                    <span className="adm-pill adm-pill-openbox">Open Box</span>
-                  )}
+                  {p.preventa && <span className="adm-pill adm-pill-preventa">Preventa</span>}
                   {p.agotado && <span className="adm-pill adm-pill-agotado">Agotado</span>}
                 </td>
 
@@ -564,22 +562,21 @@ export default function ProductosAdmin({
                 </select>
               </label>
 
-              {/* Estado del frasco: ya NO se muestra en la tienda (el cliente
-                  pidió quitar las etiquetas). Se mantiene como control interno
-                  para que sepa qué frascos son tester, por eso la ayuda avisa
-                  que el comprador no lo ve. */}
+              {/* Disponibilidad: esto SÍ lo ve el comprador, como etiqueta
+                  sobre la foto y en la ficha. Reemplaza al antiguo "Estado
+                  del frasco" (Open Box / Sellado), que hablaba de otra cosa. */}
               <label className="adm-campo">
-                <span>Estado del frasco</span>
+                <span>Disponibilidad</span>
                 <select
                   className="adm-input"
-                  value={form.openBox ? 'openbox' : 'sellado'}
-                  onChange={(e) => setForm((f) => ({ ...f, openBox: e.target.value === 'openbox' }))}
+                  value={form.preventa ? 'preventa' : 'stock'}
+                  onChange={(e) => setForm((f) => ({ ...f, preventa: e.target.value === 'preventa' }))}
                 >
-                  <option value="sellado">Sellado</option>
-                  <option value="openbox">Open Box (caja abierta / tester)</option>
+                  <option value="stock">En stock (lo tienes, entrega inmediata)</option>
+                  <option value="preventa">Preventa (lo traes sobre pedido)</option>
                 </select>
                 <small className="adm-ayuda">
-                  Solo para tu control: el comprador no ve este dato en la tienda.
+                  El comprador ve esta etiqueta en la tarjeta y en la ficha.
                 </small>
               </label>
 
