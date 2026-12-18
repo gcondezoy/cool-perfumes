@@ -61,8 +61,10 @@
   align-items: flex-start;
   gap: 11px;
   padding: 13px 16px;
+  /* Sin filete lateral: el aviso ya se distingue por el borde completo,
+     el fondo y el icono de color. Las variantes tiñen la caja entera,
+     que se lee de un vistazo mejor que una rayita en el canto. */
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
   border-radius: 8px;
   background: var(--paper-2);
   color: var(--ink-soft);
@@ -77,9 +79,9 @@
   padding: 1px 5px;
   border-radius: 4px;
 }
-.adm-aviso-ok { border-left-color: #1faa54; }
+.adm-aviso-ok { border-color: rgba(31, 170, 84, 0.38); background: rgba(31, 170, 84, 0.07); }
 .adm-aviso-ok svg { color: #1faa54; }
-.adm-aviso-error { border-left-color: #a13c2a; }
+.adm-aviso-error { border-color: rgba(161, 60, 42, 0.38); background: rgba(161, 60, 42, 0.07); }
 .adm-aviso-error svg { color: #a13c2a; }
 
 .adm-seccion-head { margin-bottom: 22px; }
@@ -377,8 +379,8 @@
   gap: 10px;
   padding: 10px 14px;
   margin-bottom: 14px;
+  /* Tampoco lleva filete: el embudo de la izquierda ya dice qué es. */
   border: 1px solid var(--line);
-  border-left: 3px solid var(--ink);
   border-radius: 8px;
   background: var(--paper-2);
   font-size: 0.86rem;
